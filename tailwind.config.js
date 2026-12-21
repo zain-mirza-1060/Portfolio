@@ -9,26 +9,46 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#3B82F6",
-        secondary: "#60A5FA",
-        dark: "#0a0a0f",
-        light: "#F8FAFC",
+        // Design tokens from the homepage redesign
+        ink: {
+          DEFAULT: '#0C1729', // page background
+          card: '#111E35', // card surface
+          line: '#2A3A57', // card border
+          strong: '#2E3D5A', // button / emphasized border
+          divider: '#1E2C47', // section dividers
+          dash: '#51648A', // diagram connectors
+        },
+        fg: {
+          DEFAULT: '#F1F5F9', // headings
+          soft: '#E2E8F0', // secondary emphasis
+          body: '#CBD5E1', // strong body text
+          muted: '#A3B1C6', // body text
+          dim: '#8A9AB2', // meta text
+          faint: '#68788F', // labels
+        },
+        accent: '#5EEAD4',
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.6s ease-out',
-        'slide-up': 'slideUp 0.5s ease-out',
-        'float': 'float 3s ease-in-out infinite',
+      fontFamily: {
+        sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-inter)', 'Inter', 'sans-serif'],
       },
       keyframes: {
-        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
-        slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+        dashmove: { to: { strokeDashoffset: '-20' } },
+        pulseRing: {
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(94,234,212,0.30)' },
+          '50%': { boxShadow: '0 0 0 14px rgba(94,234,212,0)' },
+        },
+        rise: {
+          from: { opacity: '0', transform: 'translateY(14px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        dash: 'dashmove 1.3s linear infinite',
+        'pulse-ring': 'pulseRing 2.4s ease-in-out infinite',
+        rise: 'rise 0.7s ease-out both',
       },
     },
   },
   plugins: [],
-} 
+}

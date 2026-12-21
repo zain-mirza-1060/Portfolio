@@ -1,36 +1,29 @@
 'use client';
 
 import { FaArrowUp } from 'react-icons/fa';
+import type { Intro } from '@/lib/types';
 
-type Intro = { name: string };
-
-export default function Footer({ intro }: { intro: Intro }) {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-  
-  const currentYear = new Date().getFullYear();
+export default function Footer({ intro }: { intro: Pick<Intro, 'name'> }) {
+  const logo = (intro?.name?.split(' ')[0] || 'portfolio').toLowerCase();
 
   return (
-    <footer className="relative py-8 bg-dark">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="flex justify-center">
-          <p className="text-gray-400 text-sm">
-            &copy; {currentYear} {intro?.name || 'Zain Mirza'}. All rights reserved.
-          </p>
-        </div>
+    <footer className="border-t border-ink-divider">
+      <div className="container-page flex flex-wrap items-center justify-between gap-4 py-8">
+        <a href="#home" className="font-display text-lg font-semibold text-fg">
+          {logo}
+          <span className="text-accent">.</span>
+        </a>
+        <p className="text-sm text-fg-faint">
+          &copy; {new Date().getFullYear()} {intro?.name}. All rights reserved.
+        </p>
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-ink-strong text-fg-soft transition-colors hover:border-accent/60 hover:text-accent"
+          aria-label="Scroll to top"
+        >
+          <FaArrowUp aria-hidden="true" />
+        </button>
       </div>
-      
-      <button 
-        onClick={scrollToTop}
-        className="absolute right-8 -top-6 p-3 bg-gradient-primary rounded-full shadow-lg hover:scale-110 transition-transform"
-        aria-label="Scroll to top"
-      >
-        <FaArrowUp className="text-white" />
-      </button>
     </footer>
   );
-} 
+}

@@ -1,62 +1,39 @@
-'use client';
-
-import { motion } from 'framer-motion';
-
-type TechStacks = { languages: string; databases: string; frameworks: string; tools: string; aiMl: string };
+import type { TechStacks } from '@/lib/types';
+import Reveal from './Reveal';
+import SectionHeader from './SectionHeader';
 
 export default function Skills({ techStacks }: { techStacks: TechStacks }) {
-  const categories = [
-    { title: 'Languages', items: techStacks?.languages?.split(',').map((s) => s.trim()).filter(Boolean) || [] },
-    { title: 'Databases', items: techStacks?.databases?.split(',').map((s) => s.trim()).filter(Boolean) || [] },
-    { title: 'Frameworks', items: techStacks?.frameworks?.split(',').map((s) => s.trim()).filter(Boolean) || [] },
-    { title: 'Tools & Integrations', items: techStacks?.tools?.split(',').map((s) => s.trim()).filter(Boolean) || [] },
-    { title: 'AI/ML', items: techStacks?.aiMl?.split(',').map((s) => s.trim()).filter(Boolean) || [] },
-  ];
+  const { primary, categories } = techStacks;
 
   return (
-    <section id="skills" className="py-20 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0e27] via-[#0f172a] to-[#1a1f3a] z-[-1]" />
-      <div className="container mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-2">
-            <span className="text-gradient">Tech Stack</span>
-          </h2>
-          <div className="w-16 h-1 bg-gradient-primary mx-auto rounded-full" />
-        </motion.div>
+    <section id="skills" className="scroll-mt-20 border-t border-ink-divider">
+      <div className="container-page py-16 md:py-24">
+        <SectionHeader eyebrow="Skills" title="Technical toolkit" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categories.map((cat, catIndex) => (
-            <motion.div
-              key={catIndex}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: catIndex * 0.1 }}
-              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6"
-            >
-              <h3 className="text-lg font-semibold mb-4 text-primary">{cat.title}</h3>
-              <div className="flex flex-wrap gap-2">
-                {cat.items.map((item, i) => (
-                  <motion.span
-                    key={i}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.03 }}
-                    whileHover={{ scale: 1.05 }}
-                    className="bg-primary/10 text-primary text-sm px-3 py-1.5 rounded-lg border border-primary/20"
-                  >
-                    {item}
-                  </motion.span>
+        {primary.length > 0 && (
+          <Reveal className="mb-10 flex flex-wrap items-center gap-3">
+            <span className="label-caps mr-2">Primary stack</span>
+            {primary.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-[10px] border border-accent/40 bg-accent/[0.08] px-4 py-2 text-[14.5px] font-semibold text-fg"
+              >
+                {skill}
+              </span>
+            ))}
+          </Reveal>
+        )}
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {categories.map((category, i) => (
+            <Reveal key={category.title} delay={i * 0.06} className="card px-6 py-[22px]">
+              <h3 className="mb-4 text-[17px] font-semibold text-accent">{category.title}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {category.items.map((item) => (
+                  <li key={item} className="chip">{item}</li>
                 ))}
-              </div>
-            </motion.div>
+              </ul>
+            </Reveal>
           ))}
         </div>
       </div>

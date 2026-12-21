@@ -1,46 +1,71 @@
 ---
 projects:
-  - name: Lingopal
-    tagline: AI-powered multi-lingual translation platform
-    tech: FastAPI, Next, SQS, STT, TTS
+  - name: Asendia AI
+    company: LumenSoft Technologies
+    category: HR Tech
+    tagline: AI interviewer and multi-agent workflows for sourcing, phone screening and fraud detection.
+    featured: true
+    tech: FastAPI, CrewAI, Vector Embeddings, Azure AI Search, AWS EC2
     bullets:
-      - Optimized AWS auto-scaling policies to efficiently handle large volumes of uploaded videos and live streams.
-      - Improved video editor performance by reducing load time, enhancing user experience.
-      - Integrated multi-lingual captions, transcription, and translation features for video content.
-      - Ensured seamless performance across diverse languages and real-time transcription for live streaming.
-  - name: Sifly
-    tagline: Drone-fleet management platform
-    tech: React, Django, RabbitMQ, Celery, MQTT
-    bullets:
-      - Built an EDA-based, user-specific messaging system for drone-to-user communication, ensuring reliable message delivery and backward responses.
-      - Integrated MQTT with the backend for live command transmission to drones, enabling real-time control.
-      - Implemented Celery to manage scheduled messages and generate daily reports for platform users.
-      - Developed a Zoom-like platform allowing video calls and text messaging while drones performed missions like payload delivery and area coverage.
-      - Facilitated live location tracking and multi-spectral image streaming from drones during missions.
-  - name: Cuddlynest
-    tagline: AI-powered OTA platform
-    tech: FastAPI, React, MCP, RAG, Milvus
-    bullets:
-      - Created a vector space in Milvus using inventory data from MongoDB to enhance data retrieval and improve search accuracy.
-      - Developed a Retrieval-Augmented Generation (RAG) system on top of Milvus for the chatbot to provide contextually relevant responses.
-      - Enabled multi-lingual support, deploying in-house models to serve translations for over 40 languages, expanding platform accessibility.
-      - Integrated AI-powered features to improve the customer experience with fast and accurate responses.
-  - name: PsychPlus
-    tagline: Mental health support platform
-    tech: Django, DTL, DRF, Celery
-    bullets:
-      - Developed a platform for therapists to schedule meetings, chat, and provide therapy to patients, focusing on PTSD and SAD.
-      - Integrated sophisticated weekly assessments, designed by Oxford University's research department, to track patient progress.
-      - Built an informative dashboard to visualize patient trends and progress using detailed graphs and data analysis.
-      - Automated deployment processes using GitHub Actions, ensuring continuous integration and delivery of updates.
-      - Managed the platform's infrastructure on AWS, ensuring scalability and reliability.
+      - Built CrewAI workflows for sourcing, phone screening and fraud detection, and developed an AI interviewer that asks personalized questions in multiple languages.
+      - Used vector embeddings and Azure AI Search to match candidate profiles with job descriptions.
+      - Integrated applicant tracking systems to synchronize job listings, candidate profiles and interview results.
+      - Built mock interview and career coaching tools for candidates, and deployed FastAPI services on AWS EC2.
   - name: AILA
-    tagline: AI Powered Legal Assistant
-    tech: FastAPI, LLMs, Integrations, Websocket
+    company: LumenSoft Technologies
+    category: Legal Tech
+    tagline: LLM assistant for drafting, editing and summarizing legal documents, sold by subscription.
+    tech: FastAPI, LLMs, WebSockets, Stripe
     bullets:
-      - Developed an AI-powered legal assistant that facilitates legal document creation, editing, and summarization while maintaining legal and security compliance.
-      - Integrated third-party services for seamless data synchronization, enabling efficient back-and-forth interactions.
-      - Implemented Stripe integration for subscription plans, enabling secure payment processing for users.
-      - Built an Admin panel to monitor and manage user credit usage, offering insights into platform engagement and consumption.
-      - Utilized WebSockets for real-time communication, enhancing user interaction with the platform.
+      - Built LLM features for drafting, editing and summarizing legal documents.
+      - Implemented two-way data synchronization with external services and used WebSockets to deliver real-time updates.
+      - Integrated Stripe subscriptions and built an admin dashboard for monitoring and managing customer credit usage.
+  - name: SiFly
+    company: Tech Bite Solution
+    category: Drones & IoT
+    tagline: Real-time drone fleet control with live video, location tracking and mission messaging.
+    tech: Django, React, MQTT, RabbitMQ, Celery
+    bullets:
+      - Integrated MQTT so operators could send commands to drones during delivery and area coverage missions.
+      - Implemented event-driven messaging that routed drone updates to the right user and supported replies.
+      - Enabled operators to track live locations, stream multispectral images and communicate by video or text.
+      - Scheduled messages and automated daily reporting with Celery.
+  - name: CuddlyNest
+    company: LumenSoft Technologies
+    category: Travel
+    tagline: RAG chatbot grounded in live travel inventory, with translation models for 40+ languages.
+    featured: true
+    tech: MongoDB, Milvus, RAG, Machine Translation
+    bullets:
+      - Indexed MongoDB listings in Milvus and built a RAG workflow to ground chatbot responses in available inventory.
+      - Evaluated retrieval quality by checking how well the returned listings matched travelers' queries.
+      - Deployed in-house translation models supporting more than 40 languages.
+  - name: PsychPlus
+    company: Wamo Labs
+    category: Healthcare
+    tagline: Therapy platform with scheduling, chat, weekly assessments and progress dashboards.
+    tech: Django, DRF, Celery, AWS, GitHub Actions
+    bullets:
+      - Built scheduling, chat and therapy-session features for therapists and patients in Django.
+      - Integrated weekly assessments and built a dashboard that lets therapists track changes in patient responses over time.
+      - Managed AWS infrastructure and automated deployments with GitHub Actions.
+  - name: Lingopal
+    company: Wamo Labs
+    category: Video AI
+    tagline: Multilingual captions, transcription and translation for video uploads and live streams.
+    tech: FastAPI, Next.js, AWS Autoscaling, SQS, STT, Machine Translation
+    bullets:
+      - Integrated transcription, multilingual captions and translation into workflows for uploaded videos and live streams.
+      - Tuned AWS autoscaling for video uploads and live broadcasts.
+      - Reduced load times for the video editor.
+      - Worked with engineering and security teams on SOC 2 and HIPAA compliance initiatives using Sprinto.
+  - name: care.coach
+    company: Wamo Labs
+    category: Senior Care
+    tagline: Bilingual AI check-ins for seniors, with alerts for care teams and a real-time family portal.
+    tech: LangChain, LLMs, Next.js, FastAPI
+    bullets:
+      - Built English and Spanish check-ins for a tablet avatar using LangChain and large language models, with medication, appointment and hydration reminders.
+      - Implemented alerts for Health Advocates when a senior's check-in raised concerns.
+      - Developed a Next.js family portal with real-time updates, care scheduling and one-tap video visits, backed by FastAPI services that handle health data.
 ---

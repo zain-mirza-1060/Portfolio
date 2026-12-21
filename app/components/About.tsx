@@ -1,129 +1,78 @@
-'use client';
+import type { Intro } from '@/lib/types';
+import Reveal from './Reveal';
+import SectionHeader from './SectionHeader';
 
-import { motion } from 'framer-motion';
-import { FaCode, FaDatabase, FaRobot, FaCloud } from 'react-icons/fa';
-
-type Intro = { name: string; summary: string; yearsExperience: string };
+/** Splits "Label: description" into its two parts. */
+function splitHighlight(text: string) {
+  const i = text.indexOf(': ');
+  const body = i === -1 ? text : text.slice(i + 2);
+  return { label: i === -1 ? '' : text.slice(0, i), body: body.charAt(0).toUpperCase() + body.slice(1) };
+}
 
 export default function About({ intro }: { intro: Intro }) {
-  const stats = [
-    { id: 1, label: 'Years Experience', value: intro?.yearsExperience || '3+' },
-    { id: 2, label: 'Industry Projects', value: '5+' },
-    { id: 3, label: 'Personal Projects', value: '3+' },
-    { id: 4, label: 'Technologies', value: '20+' },
-  ];
-
   return (
-    <section id="about" className="py-20 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1a1f3a] via-[#0f172a] to-[#0a0e27] z-[-1]"></div>
-      
-      <div className="container mx-auto px-4 md:px-8">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-2">
-            <span className="text-gradient">About Me</span>
-          </h2>
-          <div className="w-16 h-1 bg-gradient-primary mx-auto rounded-full"></div>
-        </motion.div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6 md:p-8 h-full">
-              <h3 className="text-2xl font-bold mb-4 text-white">Hello, I&apos;m <span className="text-gradient">{intro?.name || 'Zain'}</span></h3>
-              <p className="text-gray-300 whitespace-pre-line">{intro?.summary || ''}</p>
-            </div>
-          </motion.div>
-          
-          <div>
-            <div className="grid grid-cols-2 gap-4">
-              {stats.map((stat, index) => (
-                <motion.div 
-                  key={stat.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.3 + (index * 0.1) }}
-                  className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 text-center"
-                >
-                  <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</div>
-                  <div className="text-gray-300">{stat.label}</div>
-                </motion.div>
+    <section id="about" className="scroll-mt-20 border-t border-ink-divider">
+      <div className="container-page py-16 md:py-24">
+        <SectionHeader eyebrow="About" title="Background & expertise" />
+
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <Reveal className="space-y-6 lg:col-span-7">
+            <p className="text-lg leading-[1.7] text-fg-body">{intro.summary}</p>
+            {intro.approach && <p className="text-base leading-[1.7] text-fg-muted">{intro.approach}</p>}
+          </Reveal>
+
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <div className="card grid grid-cols-3 divide-x divide-ink-line lg:grid-cols-1 lg:divide-x-0 lg:divide-y">
+              {intro.stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col gap-1 p-5 lg:flex-row lg:items-baseline lg:gap-4 lg:px-6">
+                  <p className="font-display text-[28px] font-semibold leading-none text-accent lg:w-20 lg:flex-none">{stat.value}</p>
+                  <p className="text-[13.5px] leading-snug text-fg-dim">{stat.label}</p>
+                </div>
               ))}
             </div>
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="mt-4 grid grid-cols-2 gap-4"
-            >
-              <a 
-                href="#contact" 
-                className="bg-gradient-primary text-white py-3 px-6 rounded-xl text-center font-medium"
-              >
-                Get In Touch
-              </a>
-              <a 
-                href="#projects" 
-                className="bg-white/10 backdrop-blur-sm border border-white/20 text-white py-3 px-6 rounded-xl text-center font-medium"
-              >
-                View Work
-              </a>
-            </motion.div>
-          </div>
+          </Reveal>
         </div>
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 text-center">
-            <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FaCode className="text-2xl text-primary" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2 text-white">Full Stack Development</h3>
-            <p className="text-gray-400">Building modern web applications with React, Next.js, Node.js, and cloud technologies.</p>
-          </div>
 
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 text-center">
-            <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FaRobot className="text-2xl text-primary" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2 text-white">AI Integration</h3>
-            <p className="text-gray-400">Seamlessly integrating AI/ML models into production applications with modern APIs.</p>
+        {intro.highlights.length > 0 && (
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {intro.highlights.map((text, i) => {
+              const { label, body } = splitHighlight(text);
+              return (
+                <Reveal key={text} delay={i * 0.06} className="card flex flex-col gap-2 px-6 py-[22px]">
+                  {label && <p className="text-[17px] font-semibold text-accent">{label}</p>}
+                  <p className="text-[14.5px] leading-[1.55] text-fg-muted">{body}</p>
+                </Reveal>
+              );
+            })}
           </div>
+        )}
 
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 text-center">
-            <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FaDatabase className="text-2xl text-primary" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2 text-white">ML & Data Engineering</h3>
-            <p className="text-gray-400">Designing scalable data pipelines and training ML models for real-world applications.</p>
-          </div>
-
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 text-center">
-            <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FaCloud className="text-2xl text-primary" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2 text-white">Cloud & DevOps</h3>
-            <p className="text-gray-400">Deploying and managing AI applications on AWS, GCP, and Azure with CI/CD pipelines.</p>
-          </div>
-        </motion.div>
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {intro.focus.length > 0 && (
+            <Reveal className="card px-6 py-[22px]">
+              <p className="label-caps mb-4">Current focus</p>
+              <ul className="space-y-2.5">
+                {intro.focus.map((item) => (
+                  <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-fg-body">
+                    <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+          {intro.domains.length > 0 && (
+            <Reveal delay={0.06} className="card px-6 py-[22px]">
+              <p className="label-caps mb-4">Industries</p>
+              <ul className="flex flex-wrap gap-2">
+                {intro.domains.map((domain) => (
+                  <li key={domain} className="chip">{domain}</li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+        </div>
       </div>
     </section>
   );
-} 
+}

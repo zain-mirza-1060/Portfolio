@@ -1,162 +1,69 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { FaEnvelope, FaLinkedin, FaGithub, FaPhone } from 'react-icons/fa';
-
-type ContactInfo = { email: string; phone: string; linkedin: string; github: string };
+import { FaEnvelope, FaGithub, FaLinkedin, FaPhone } from 'react-icons/fa';
+import type { ContactInfo } from '@/lib/types';
+import Reveal from './Reveal';
+import SectionHeader from './SectionHeader';
 
 export default function Contact({ contact }: { contact: ContactInfo }) {
-  const contactMethods = [
-    {
-      name: 'Email',
-      icon: <FaEnvelope className="text-2xl" />,
-      link: `mailto:${contact?.email || ''}`,
-      display: contact?.email || '',
-      description: 'Send me an email',
-    },
-    {
-      name: 'LinkedIn',
-      icon: <FaLinkedin className="text-2xl" />,
-      link: contact?.linkedin || '#',
-      display: 'Connect on LinkedIn',
-      description: 'Professional network',
-    },
-    {
-      name: 'GitHub',
-      icon: <FaGithub className="text-2xl" />,
-      link: contact?.github || '#',
-      display: 'View on GitHub',
-      description: 'Code repositories',
-    },
-  ];
-
-  if (contact?.phone) {
-    contactMethods.splice(1, 0, {
-      name: 'Phone',
-      icon: <FaPhone className="text-2xl" />,
-      link: `tel:${contact.phone}`,
-      display: contact.phone,
-      description: 'Give me a call',
-    });
-  }
+  const methods = [
+    { name: 'Email', icon: FaEnvelope, href: `mailto:${contact.email}`, display: contact.email, external: false },
+    contact.phone && { name: 'Phone', icon: FaPhone, href: `tel:${contact.phone}`, display: contact.phone, external: false },
+    contact.linkedin && { name: 'LinkedIn', icon: FaLinkedin, href: contact.linkedin, display: 'Connect on LinkedIn', external: true },
+    contact.github && { name: 'GitHub', icon: FaGithub, href: contact.github, display: 'View on GitHub', external: true },
+  ].filter(Boolean) as { name: string; icon: typeof FaEnvelope; href: string; display: string; external: boolean }[];
 
   return (
-    <section id="contact" className="py-20 md:py-28 lg:py-36 relative bg-slate-900">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
-        {/* Section header - left-aligned */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mb-20"
-        >
-          <h2 className="text-3xl md:text-5xl font-bold text-slate-50 mb-3">
-            Get In Touch
-          </h2>
-          <p className="text-lg text-slate-400 max-w-2xl">
-            Open to discussing new opportunities, contract work, and freelance projects
-          </p>
-        </motion.div>
+    <section id="contact" className="scroll-mt-20 border-t border-ink-divider">
+      <div className="container-page py-16 md:py-24">
+        <SectionHeader eyebrow="Contact" title="Let's build something" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Main content - 2/3 width */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="lg:col-span-2"
-          >
-            <div className="prose prose-invert prose-slate max-w-none">
-              <p className="text-lg text-slate-300 leading-relaxed mb-8">
-                I'm currently available for full-time positions, contract work, and freelance projects.
-                Whether you need help architecting AI/ML systems, migrating to cloud infrastructure,
-                leading engineering teams, or building production-grade applications, I'd be happy to discuss how I can help.
-              </p>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <p className="mb-8 max-w-[600px] text-lg leading-[1.7] text-fg-body">{contact.pitch}</p>
 
-              <div className="bg-cyan-500/10 border border-cyan-500/20 rounded-xl p-6 mb-8">
-                <h3 className="text-xl font-semibold text-slate-50 mb-3">What I Can Help With</h3>
-                <ul className="space-y-2 text-slate-300">
-                  <li className="flex gap-2">
-                    <span className="text-cyan-500 mt-1">▸</span>
-                    <span>AI/ML system architecture and RAG implementations</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="text-cyan-500 mt-1">▸</span>
-                    <span>Cloud infrastructure and microservices migrations</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="text-cyan-500 mt-1">▸</span>
-                    <span>Full-stack development with React, Next.js, FastAPI, Django</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="text-cyan-500 mt-1">▸</span>
-                    <span>Technical leadership and team mentorship</span>
-                  </li>
+            {contact.services.length > 0 && (
+              <div className="card px-6 py-[22px]">
+                <p className="label-caps mb-4">What I can help with</p>
+                <ul className="space-y-2.5">
+                  {contact.services.map((service) => (
+                    <li key={service} className="flex gap-3 text-[15px] leading-relaxed text-fg-body">
+                      <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent" />
+                      {service}
+                    </li>
+                  ))}
                 </ul>
               </div>
+            )}
 
-              {/* Contact methods */}
-              <div className="space-y-4">
-                {contactMethods.map((method, index) => (
-                  <a
-                    key={index}
-                    href={method.link}
-                    target={method.name !== 'Email' && method.name !== 'Phone' ? '_blank' : undefined}
-                    rel={method.name !== 'Email' && method.name !== 'Phone' ? 'noopener noreferrer' : undefined}
-                    className="flex items-center gap-4 p-4 bg-slate-800/50 border border-slate-700/50 rounded-xl hover:border-cyan-500/50 transition-colors duration-300 group"
-                  >
-                    <div className="text-cyan-500 group-hover:scale-110 transition-transform duration-200">
-                      {method.icon}
-                    </div>
-                    <div className="flex-1">
-                      <div className="text-sm text-slate-400">{method.description}</div>
-                      <div className="text-base font-medium text-slate-200 group-hover:text-cyan-500 transition-colors duration-200">
-                        {method.display}
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
+            <div className="mt-8 flex flex-wrap gap-3.5">
+              <a href={`mailto:${contact.email}`} className="btn-primary">Send an email</a>
+              {contact.linkedin && (
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  Message on LinkedIn
+                </a>
+              )}
             </div>
-          </motion.div>
+          </Reveal>
 
-          {/* Sidebar - 1/3 width */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="space-y-6"
-          >
-            {/* Availability */}
-            <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-6">
-              <h3 className="text-lg font-semibold text-slate-50 mb-4">Current Status</h3>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                <span className="text-slate-300">Available for new opportunities</span>
-              </div>
-              <p className="text-sm text-slate-400">
-                Typically respond within 24 hours
-              </p>
-            </div>
-
-            {/* Preferred contact */}
-            <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-6">
-              <h3 className="text-lg font-semibold text-slate-50 mb-4">Best Way to Reach</h3>
-              <p className="text-sm text-slate-400 mb-4">
-                For quickest response, send me an email or connect on LinkedIn.
-                I check both regularly and will get back to you as soon as possible.
-              </p>
+          <Reveal delay={0.1} className="flex flex-col gap-3 lg:col-span-5">
+            {methods.map(({ name, icon: Icon, href, display, external }) => (
               <a
-                href={`mailto:${contact?.email || ''}`}
-                className="block w-full text-center bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+                key={name}
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                className="card group flex items-center gap-4 px-5 py-4 transition-colors duration-200 hover:border-accent/40"
               >
-                Send Email
+                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-[10px] border border-ink-line bg-ink text-accent">
+                  <Icon aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="label-caps block">{name}</span>
+                  <span className="block truncate text-[15px] font-medium text-fg-soft transition-colors group-hover:text-fg">{display}</span>
+                </span>
+                <span aria-hidden="true" className="ml-auto text-accent opacity-0 transition-opacity group-hover:opacity-100">→</span>
               </a>
-            </div>
-          </motion.div>
+            ))}
+          </Reveal>
         </div>
       </div>
     </section>

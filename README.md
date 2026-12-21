@@ -13,7 +13,7 @@ A modern, responsive portfolio website built with Next.js and Tailwind CSS, show
 
 ## Content
 
-Edit the markdown files in `content/` to update the site. The resume PDF in `content/Zain_resume.pdf` is the source of truth.
+Edit the markdown files in `content/` to update the site. The CV in `content/Zain_Ul_Abideen_CV.docx` is the source of truth.
 
 - `content/intro.md` - Name, title, tagline, summary
 - `content/experience.md` - Work experience

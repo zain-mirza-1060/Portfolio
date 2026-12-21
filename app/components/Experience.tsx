@@ -1,95 +1,63 @@
-'use client';
+import type { Job } from '@/lib/types';
+import { projectAnchor } from '@/lib/slug';
+import Reveal from './Reveal';
+import SectionHeader from './SectionHeader';
 
-import { motion } from 'framer-motion';
-
-type Job = { role: string; company: string; location: string; period: string; bullets: string[] };
-
-export default function Experience({ jobs }: { jobs: Job[] }) {
+export default function Experience({ jobs, progression }: { jobs: Job[]; progression: string }) {
   return (
-    <section id="experience" className="py-16 md:py-24 lg:py-32 relative bg-slate-800">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
-        {/* Section header - left-aligned */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mb-14"
-        >
-          <h2 className="text-3xl md:text-5xl font-bold text-slate-50 mb-3">
-            Experience
-          </h2>
-          <p className="text-lg text-slate-400 max-w-2xl">
-            Engineering journey from full-stack development to senior leadership, AI/ML specialization, and cloud architecture
-          </p>
-        </motion.div>
+    <section id="experience" className="scroll-mt-20 border-t border-ink-divider">
+      <div className="container-page py-16 md:py-24">
+        <SectionHeader eyebrow="Experience" title="Where I've worked" />
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical timeline line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-0.5 bg-slate-700/50" />
-
-          <div className="space-y-12">
-            {jobs.map((job, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.4 }}
-                className="relative pl-8 md:pl-20"
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-[-4px] md:left-[28px] top-2 w-3 h-3 rounded-full bg-cyan-500 ring-4 ring-slate-800" />
-
-                {/* Job card */}
-                <div className="bg-slate-900/50 border border-slate-700/50 rounded-xl p-6 md:p-8 hover:border-cyan-500/50 transition-colors duration-300">
-                  {/* Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
-                    <div>
-                      <h3 className="text-xl md:text-2xl font-semibold text-slate-50 mb-1">
-                        {job.role}
-                      </h3>
-                      <p className="text-slate-400">
-                        {job.company} · {job.location}
-                      </p>
-                    </div>
-                    <span className="inline-block text-sm font-medium text-cyan-500 bg-cyan-500/10 px-3 py-1 rounded-md border border-cyan-500/20 whitespace-nowrap">
-                      {job.period}
-                    </span>
-                  </div>
-
-                  {/* Achievements */}
-                  <ul className="space-y-3">
-                    {job.bullets.map((bullet, i) => (
-                      <li key={i} className="text-slate-300 flex gap-3 text-base leading-relaxed">
-                        <span className="text-cyan-500 mt-1 shrink-0">▸</span>
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
+        <ol className="relative space-y-5">
+          {jobs.map((job, index) => (
+            <Reveal key={`${job.company}-${job.role}`} delay={Math.min(index, 3) * 0.05}>
+              <li className="card grid grid-cols-1 gap-x-10 gap-y-4 px-6 py-6 md:grid-cols-[220px_1fr] md:px-8 md:py-7">
+                <div className="flex flex-col gap-1.5">
+                  <p className="label-caps">{job.period}</p>
+                  <p className="text-[15px] font-medium text-fg-soft">{job.company}</p>
+                  {job.location && <p className="text-sm text-fg-faint">{job.location}</p>}
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
 
-        {/* Progression summary */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mt-16 p-6 md:p-8 bg-cyan-500/10 border border-cyan-500/20 rounded-xl"
-        >
-          <h3 className="text-xl font-semibold text-slate-50 mb-3">Career Progression</h3>
-          <p className="text-slate-300 leading-relaxed">
-            Progression from Software Engineer to Senior Software Engineer with increasing ownership:
-            started with full-stack development and AI integrations, grew into team leadership (5+ developers),
-            now architecting cloud-native AI systems with GPU deployments, microservices migrations, and
-            production ML/AI solutions serving real users.
-          </p>
-        </motion.div>
+                <div className="min-w-0">
+                  <h3 className="font-display text-xl font-semibold text-fg md:text-[22px]">{job.role}</h3>
+
+                  {job.bullets.length > 0 && (
+                    <ul className="mt-3 space-y-2.5">
+                      {job.bullets.map((bullet) => (
+                        <li key={bullet} className="flex gap-3 text-[15px] leading-relaxed text-fg-muted">
+                          <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent/70" />
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {job.projects.length > 0 && (
+                    <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-faint">
+                      <span>Products:</span>
+                      {job.projects.map((name, i) => (
+                        <span key={name} className="flex items-center gap-2">
+                          <a href={`#${projectAnchor(name)}`} className="font-medium text-accent hover:underline hover:underline-offset-4">
+                            {name}
+                          </a>
+                          {i < job.projects.length - 1 && <span aria-hidden="true">·</span>}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+
+        {progression && (
+          <Reveal className="mt-8 rounded-[14px] border border-accent/25 bg-accent/[0.06] px-6 py-6 md:px-8">
+            <p className="label-caps mb-2 text-accent">Career progression</p>
+            <p className="text-[15px] leading-[1.7] text-fg-body">{progression}</p>
+          </Reveal>
+        )}
       </div>
     </section>
   );

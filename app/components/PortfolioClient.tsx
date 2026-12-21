@@ -9,16 +9,12 @@ import Projects from './Projects';
 import Contact from './Contact';
 import Footer from './Footer';
 
-type Intro = { name: string; title: string; tagline: string; summary: string; yearsExperience: string };
-type ContactInfo = { email: string; phone: string; linkedin: string; github: string };
-type Job = { role: string; company: string; location: string; period: string; bullets: string[] };
-type Project = { name: string; tagline: string; tech: string; bullets: string[] };
-type TechStacks = { languages: string; databases: string; frameworks: string; tools: string; aiMl: string };
+import type { Intro, ContactInfo, ExperienceData, Project, TechStacks } from '@/lib/types';
 
 type Props = {
   intro: Intro;
   contact: ContactInfo;
-  experience: Job[];
+  experience: ExperienceData;
   industryProjects: Project[];
   personalProjects: Project[];
   techStacks: TechStacks;
@@ -30,7 +26,7 @@ export default function PortfolioClient({ intro, contact, experience, industryPr
       <Navbar intro={intro} />
       <Hero intro={intro} />
       <About intro={intro} />
-      <Experience jobs={experience} />
+      <Experience jobs={experience.jobs} progression={experience.progression} />
       <Skills techStacks={techStacks} />
       <Projects industryProjects={industryProjects} personalProjects={personalProjects} />
       <Contact contact={contact} />

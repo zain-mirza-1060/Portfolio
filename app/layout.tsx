@@ -1,25 +1,24 @@
 import '@/styles/globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
+import { getIntro, getTechStacks } from '@/lib/content';
 
-// TODO: Install Geist fonts (npm install geist)
-// import { GeistSans } from 'geist/font/sans';
-// import { GeistMono } from 'geist/font/mono';
-// Then update font configuration below
+const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-inter' });
+const display = Space_Grotesk({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display' });
 
-const inter = Inter({ subsets: ['latin'] });
-
-export const metadata: Metadata = {
-  title: 'Zain Mirza | Senior Software Engineer',
-  description: 'Senior Software Engineer specializing in AI/ML systems, cloud architecture, and full-stack development. 3+ years building production AI applications, leading engineering teams, and delivering scalable solutions.',
-  keywords: ['Software Engineer', 'AI Engineer', 'ML Engineer', 'Full Stack Developer', 'Cloud Architecture', 'RAG Systems', 'Python', 'React', 'Next.js', 'FastAPI', 'AWS'],
-  authors: [{ name: 'Zain Mirza' }],
-  openGraph: {
-    title: 'Zain Mirza | Senior Software Engineer',
-    description: 'Senior Software Engineer specializing in AI/ML systems, cloud architecture, and full-stack development',
-    type: 'website',
-  },
-};
+export function generateMetadata(): Metadata {
+  const intro = getIntro();
+  const { primary } = getTechStacks();
+  const title = `${intro.name} | ${intro.title}`;
+  const description = `${intro.title} with ${intro.yearsExperience} years in software engineering. ${intro.tagline}`;
+  return {
+    title,
+    description,
+    keywords: [intro.title, ...primary, 'LLMs', 'RAG', 'AI Agents'],
+    authors: [{ name: intro.name }],
+    openGraph: { title, description, type: 'website' },
+  };
+}
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -33,12 +32,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={inter.className}>
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${display.variable}`}>
+      <body className="font-sans">
         {/* Skip to main content for accessibility */}
         <a
           href="#home"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-6 focus:py-3 focus:bg-cyan-500 focus:text-white focus:rounded-lg focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-6 focus:py-3 focus:bg-accent focus:text-ink focus:rounded-lg focus:shadow-lg"
         >
           Skip to main content
         </a>

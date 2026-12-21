@@ -16,7 +16,7 @@ This portfolio demonstrates Zain's capabilities as a Full Stack AI Engineer to d
 
 ## Positioning
 
-End-to-end AI engineering ownership: from data pipelines and model integration through to production deployment and system optimization. Combines full-stack development expertise (Python, JavaScript, Django, FastAPI, React) with proven ML/AI implementation in real production environments. 3+ years of senior-level experience building scalable solutions.
+End-to-end AI engineering ownership: from data pipelines and model integration through to production deployment and system optimization. Combines full-stack development expertise (Python, JavaScript, Django, FastAPI, React) with proven ML/AI implementation in real production environments. 7+ years in software engineering, leading teams while writing production code.
 
 ## Operating Context
 
@@ -38,7 +38,7 @@ All portfolio content is sourced from markdown files in the `content/` directory
 - `content/personal-projects.md` - Side projects
 - `content/tech-stacks.md` - Technical skills
 - `content/contact.md` - Contact information
-- `content/Zain_resume.pdf` - Resume PDF (source of truth)
+- `content/Zain_Ul_Abideen_CV.docx` - CV (source of truth)
 
 **Technical Stack:**
 Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer Motion, deployed to Vercel.
@@ -66,7 +66,7 @@ The brand voice and visual approach should signal senior technical competence, n
 ## Evidence on Hand
 
 **Real Content:**
-All experience, projects, and skills are documented in markdown files reflecting Zain's actual work history. The resume PDF (`content/Zain_resume.pdf`) is the canonical source of truth for all portfolio content.
+All experience, projects, and skills are documented in markdown files reflecting Zain's actual work history. The CV (`content/Zain_Ul_Abideen_CV.docx`) is the canonical source of truth for all portfolio content.
 
 **Assets:**
 - Resume PDF available for download

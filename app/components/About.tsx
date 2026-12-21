@@ -1,124 +1,78 @@
-'use client';
+import type { Intro } from '@/lib/types';
+import Reveal from './Reveal';
+import SectionHeader from './SectionHeader';
 
-import { motion } from 'framer-motion';
-
-type Intro = { name: string; summary: string; yearsExperience: string };
+/** Splits "Label: description" into its two parts. */
+function splitHighlight(text: string) {
+  const i = text.indexOf(': ');
+  const body = i === -1 ? text : text.slice(i + 2);
+  return { label: i === -1 ? '' : text.slice(0, i), body: body.charAt(0).toUpperCase() + body.slice(1) };
+}
 
 export default function About({ intro }: { intro: Intro }) {
   return (
-    <section id="about" className="py-16 md:py-24 lg:py-32 relative bg-slate-900">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
-        {/* Section header - left-aligned */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mb-14"
-        >
-          <h2 className="text-3xl md:text-5xl font-bold text-slate-50 mb-3">
-            About
-          </h2>
-          <p className="text-lg text-slate-400 max-w-2xl">
-            Background, approach, and technical focus
-          </p>
-        </motion.div>
+    <section id="about" className="scroll-mt-20 border-t border-ink-divider">
+      <div className="container-page py-16 md:py-24">
+        <SectionHeader eyebrow="About" title="Background & expertise" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Main content - 2/3 width */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="lg:col-span-2"
-          >
-            <div className="prose prose-invert prose-slate max-w-none">
-              <p className="text-lg text-slate-300 leading-relaxed mb-6">
-                {intro?.summary || ''}
-              </p>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <Reveal className="space-y-6 lg:col-span-7">
+            <p className="text-lg leading-[1.7] text-fg-body">{intro.summary}</p>
+            {intro.approach && <p className="text-base leading-[1.7] text-fg-muted">{intro.approach}</p>}
+          </Reveal>
 
-              {/* Specializations - evidence-based */}
-              <div className="mt-8 space-y-6">
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-50 mb-3">Current Focus</h3>
-                  <ul className="space-y-2 text-slate-300">
-                    <li className="flex gap-2">
-                      <span className="text-cyan-500 mt-1">▸</span>
-                      <span>Leading engineering teams through AI/ML application development lifecycle</span>
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-cyan-500 mt-1">▸</span>
-                      <span>GPU-optimized model deployments and cloud-native ML infrastructure</span>
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-cyan-500 mt-1">▸</span>
-                      <span>Production RAG systems, vector databases, and LLM integrations</span>
-                    </li>
-                  </ul>
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <div className="card grid grid-cols-3 divide-x divide-ink-line lg:grid-cols-1 lg:divide-x-0 lg:divide-y">
+              {intro.stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col gap-1 p-5 lg:flex-row lg:items-baseline lg:gap-4 lg:px-6">
+                  <p className="font-display text-[28px] font-semibold leading-none text-accent lg:w-20 lg:flex-none">{stat.value}</p>
+                  <p className="text-[13.5px] leading-snug text-fg-dim">{stat.label}</p>
                 </div>
-
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-50 mb-3">Technical Approach</h3>
-                  <p className="text-slate-300 leading-relaxed">
-                    I prioritize scalability, maintainability, and measurable impact. Whether migrating monoliths to microservices,
-                    implementing CI/CD pipelines, or architecting multi-lingual AI systems, I focus on sustainable solutions that
-                    deliver business value while maintaining code quality and team velocity.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
-          </motion.div>
+          </Reveal>
+        </div>
 
-          {/* Sidebar - 1/3 width */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="space-y-6"
-          >
-            {/* Quick stats */}
-            <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-6">
-              <h3 className="text-lg font-semibold text-slate-50 mb-4">Experience</h3>
-              <div className="space-y-3">
-                <div>
-                  <div className="text-2xl font-bold text-cyan-500">{intro?.yearsExperience || '3+'}</div>
-                  <div className="text-sm text-slate-400">Years in Industry</div>
-                </div>
-                <div className="border-t border-slate-700/50 pt-3">
-                  <div className="text-2xl font-bold text-cyan-500">5+</div>
-                  <div className="text-sm text-slate-400">Production AI Projects</div>
-                </div>
-                <div className="border-t border-slate-700/50 pt-3">
-                  <div className="text-2xl font-bold text-cyan-500">5+</div>
-                  <div className="text-sm text-slate-400">Developers Led</div>
-                </div>
-              </div>
-            </div>
+        {intro.highlights.length > 0 && (
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {intro.highlights.map((text, i) => {
+              const { label, body } = splitHighlight(text);
+              return (
+                <Reveal key={text} delay={i * 0.06} className="card flex flex-col gap-2 px-6 py-[22px]">
+                  {label && <p className="text-[17px] font-semibold text-accent">{label}</p>}
+                  <p className="text-[14.5px] leading-[1.55] text-fg-muted">{body}</p>
+                </Reveal>
+              );
+            })}
+          </div>
+        )}
 
-            {/* Key domains */}
-            <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-6">
-              <h3 className="text-lg font-semibold text-slate-50 mb-4">Domains</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="text-sm px-3 py-1 bg-slate-700/30 border border-slate-600/40 rounded-md text-slate-300">AI/ML</span>
-                <span className="text-sm px-3 py-1 bg-slate-700/30 border border-slate-600/40 rounded-md text-slate-300">Cloud</span>
-                <span className="text-sm px-3 py-1 bg-slate-700/30 border border-slate-600/40 rounded-md text-slate-300">Full-Stack</span>
-                <span className="text-sm px-3 py-1 bg-slate-700/30 border border-slate-600/40 rounded-md text-slate-300">DevOps</span>
-                <span className="text-sm px-3 py-1 bg-slate-700/30 border border-slate-600/40 rounded-md text-slate-300">Architecture</span>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <a
-              href="#contact"
-              className="block w-full text-center bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
-            >
-              Get In Touch
-            </a>
-          </motion.div>
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {intro.focus.length > 0 && (
+            <Reveal className="card px-6 py-[22px]">
+              <p className="label-caps mb-4">Current focus</p>
+              <ul className="space-y-2.5">
+                {intro.focus.map((item) => (
+                  <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-fg-body">
+                    <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+          {intro.domains.length > 0 && (
+            <Reveal delay={0.06} className="card px-6 py-[22px]">
+              <p className="label-caps mb-4">Industries</p>
+              <ul className="flex flex-wrap gap-2">
+                {intro.domains.map((domain) => (
+                  <li key={domain} className="chip">{domain}</li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>
   );
-} 
+}

@@ -1,132 +1,101 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
+import type { Intro } from '@/lib/types';
 
-type Intro = { name: string; title: string };
+const navLinks = [
+  { name: 'Home', id: 'home' },
+  { name: 'About', id: 'about' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Projects', id: 'projects' },
+];
 
 export default function Navbar({ intro }: { intro: Intro }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      // Track active section
-      const sections = ['home', 'about', 'experience', 'skills', 'projects', 'contact'];
-      const current = sections.find(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
+      setScrolled(window.scrollY > 24);
+      const current = [...navLinks.map((l) => l.id), 'contact'].find((id) => {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        return rect ? rect.top <= 120 && rect.bottom >= 120 : false;
       });
       if (current) setActiveSection(current);
     };
-
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home', id: 'home' },
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'Experience', href: '#experience', id: 'experience' },
-    { name: 'Skills', href: '#skills', id: 'skills' },
-    { name: 'Projects', href: '#projects', id: 'projects' },
-    { name: 'Contact', href: '#contact', id: 'contact' },
-  ];
+  const logo = (intro?.name?.split(' ')[0] || 'portfolio').toLowerCase();
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${
-      scrolled ? 'bg-slate-900/95 border-b border-slate-800 py-3' : 'bg-transparent py-4'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex justify-between items-center">
-        <motion.a
-          href="#home"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
-          className="text-xl font-semibold text-slate-50 hover:text-cyan-500 transition-colors duration-200 focus-visible:outline-cyan-500"
-        >
-          {intro?.name?.split(' ')[0] || 'Portfolio'}
-        </motion.a>
+    <nav
+      aria-label="Main"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || isOpen ? 'border-b border-ink-divider bg-ink/90 backdrop-blur-md' : 'border-b border-transparent'
+      }`}
+    >
+      <div className={`container-page flex items-center justify-between gap-4 transition-[padding] duration-300 ${scrolled ? 'py-4' : 'py-6 md:py-[30px]'}`}>
+        <a href="#home" className="font-display text-[21px] font-semibold text-fg">
+          {logo}
+          <span className="text-accent">.</span>
+        </a>
 
-        {/* Desktop Navigation */}
-        <motion.ul
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-          className="hidden md:flex space-x-8"
-        >
+        <div className="hidden items-center gap-[30px] text-[15.5px] font-medium md:flex">
           {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              aria-current={activeSection === link.id ? 'true' : undefined}
+              className={`transition-colors duration-200 ${
+                activeSection === link.id ? 'text-accent' : 'text-fg-muted hover:text-fg'
+              }`}
+            >
+              {link.name}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            className={`rounded-[10px] border px-[18px] py-[9px] transition-colors duration-200 ${
+              activeSection === 'contact' ? 'border-accent/60 text-accent' : 'border-ink-strong text-fg-soft hover:border-accent/60 hover:text-fg'
+            }`}
+          >
+            Get in touch
+          </a>
+        </div>
+
+        <button
+          onClick={() => setIsOpen((o) => !o)}
+          className="flex min-h-[44px] min-w-[44px] items-center justify-center text-fg md:hidden"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <FaTimes size={22} /> : <FaBars size={22} />}
+        </button>
+      </div>
+
+      {isOpen && (
+        <ul className="container-page pb-4 md:hidden">
+          {[...navLinks, { name: 'Get in touch', id: 'contact' }].map((link) => (
             <li key={link.id}>
               <a
-                href={link.href}
-                className={`text-sm font-medium transition-colors duration-200 relative ${
-                  activeSection === link.id
-                    ? 'text-cyan-500'
-                    : 'text-slate-300 hover:text-slate-50'
+                href={`#${link.id}`}
+                onClick={() => setIsOpen(false)}
+                className={`flex min-h-[44px] items-center text-base font-medium ${
+                  activeSection === link.id ? 'text-accent' : 'text-fg-muted hover:text-fg'
                 }`}
               >
                 {link.name}
-                {activeSection === link.id && (
-                  <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-cyan-500" />
-                )}
               </a>
             </li>
           ))}
-        </motion.ul>
-
-        {/* Mobile Navigation Toggle */}
-        <div className="md:hidden">
-          <button
-            onClick={toggleMenu}
-            className="text-slate-50 hover:text-cyan-500 transition-colors duration-200 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.2 }}
-          className="md:hidden bg-slate-900/95 border-t border-slate-800"
-        >
-          <ul className="py-4 px-4">
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={link.href}
-                  className={`block text-base font-medium transition-colors duration-200 py-3 min-h-[44px] flex items-center ${
-                    activeSection === link.id
-                      ? 'text-cyan-500'
-                      : 'text-slate-300 hover:text-slate-50'
-                  }`}
-                  onClick={toggleMenu}
-                >
-                  {link.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
+        </ul>
       )}
     </nav>
   );
-} 
+}

@@ -6,6 +6,15 @@ html {
   scroll-behavior: smooth;
 }
 
+body {
+  color: #f1f5f9;
+  background-color: #0c1729;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1.6px);
+  background-size: 28px 28px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 /* Respect user's motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -18,20 +27,32 @@ html {
   }
 }
 
-body {
-  color: rgb(248, 250, 252);
-  background: #0f172a;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Focus visible styles for accessibility */
 @layer base {
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-cyan-500;
+    @apply outline outline-2 outline-offset-2 outline-accent;
   }
 }
 
-.section-padding {
-  @apply py-20 px-4 md:px-8 lg:px-16;
-} 
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-6 md:px-12;
+  }
+  .eyebrow {
+    @apply text-[13px] font-semibold uppercase leading-4 tracking-[0.15em] text-accent;
+  }
+  .card {
+    @apply rounded-[14px] border border-ink-line bg-ink-card;
+  }
+  .label-caps {
+    @apply text-[11.5px] font-semibold uppercase tracking-[0.1em] text-fg-faint;
+  }
+  .btn-primary {
+    @apply inline-flex h-[50px] items-center rounded-xl bg-accent px-[26px] text-base font-semibold text-ink transition-colors duration-200 hover:bg-[#99F6E4];
+  }
+  .btn-secondary {
+    @apply inline-flex h-[50px] items-center rounded-xl border border-ink-strong px-[26px] text-base font-medium text-fg-soft transition-colors duration-200 hover:border-accent/60 hover:text-fg;
+  }
+  .chip {
+    @apply rounded-lg border border-ink-line bg-ink px-3 py-1 text-[13.5px] text-fg-body;
+  }
+}

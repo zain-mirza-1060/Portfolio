@@ -30,13 +30,15 @@ npm lint
 **Critical**: The `content/` directory is the **single source of truth** for all portfolio data. Do NOT hardcode content in components.
 
 ### Content Files (YAML frontmatter in .md files)
-- `content/intro.md` - Personal info: name, title, tagline, summary, years_experience
-- `content/experience.md` - Work history: array of jobs with role, company, location, period, bullets
-- `content/industry-projects.md` - Professional projects: array with name, tagline, tech, bullets
-- `content/personal-projects.md` - Side projects: array with name, tagline, tech, bullets
-- `content/tech-stacks.md` - Skills: languages, databases, frameworks, tools, ai_ml
-- `content/contact.md` - Contact info: email, phone, linkedin, github
-- `content/Zain_resume.pdf` - Resume PDF (source of truth for content)
+- `content/intro.md` - Personal info: name, title, headline + headline_accent (two-tone hero heading), tagline (hero subtext), status (hero status line), diagram (hero architecture sketch: inputs, core, outputs, caption), summary, years_experience, highlights ("Label: text" expertise cards in About), focus, approach, stats (value/label), domains
+- `content/experience.md` - `progression` summary + `jobs` array with role, company, optional location, period, bullets, projects (names linking to project cards)
+- `content/industry-projects.md` - Professional projects: array with name, company, category (card label), tagline (one-line card description), featured (max 2 wide cards), tech (comma string), bullets
+- `content/personal-projects.md` - Side projects: array with name, category, tagline, tech (comma string), bullets
+- `content/tech-stacks.md` - Skills: `primary` list + `categories` array of { title, items }
+- `content/contact.md` - Contact info: email, phone, linkedin, github, pitch, services
+- `content/Zain_Ul_Abideen_CV.docx` - CV (source of truth for content)
+
+Shared TypeScript types for all content live in `lib/types.ts`.
 
 ### Content Loading System
 The `lib/content.ts` file exports functions that:
@@ -70,11 +72,14 @@ app/page.tsx (Server)
 ```
 
 ### Styling System
-- **Tailwind CSS** with custom theme configuration in `tailwind.config.js`
-- Custom colors: `primary` (#3B82F6), `secondary` (#60A5FA), `dark` (#0a0a0f), `light` (#F8FAFC)
-- Custom animations: `fade-in`, `slide-up`, `float` (defined in tailwind config)
-- Global styles: `styles/globals.css`
-- **Framer Motion** for advanced animations (see component files)
+- **Tailwind CSS** with design tokens in `tailwind.config.js`, following the homepage redesign mock:
+  - `ink` surfaces: `ink` (#0C1729 page), `ink-card` (#111E35), `ink-line` (#2A3A57 borders), `ink-strong`, `ink-divider`, `ink-dash`
+  - `fg` text scale: `fg` (#F1F5F9), `fg-soft`, `fg-body`, `fg-muted`, `fg-dim`, `fg-faint`
+  - `accent` (#5EEAD4 teal)
+  - Fonts: `font-display` (Space Grotesk, headings) and `font-sans` (Inter), loaded via `next/font` in `app/layout.tsx`
+  - Animations: `animate-dash`, `animate-pulse-ring`, `animate-rise`
+- Global styles and shared component classes (`container-page`, `eyebrow`, `card`, `label-caps`, `btn-primary`, `btn-secondary`, `chip`) live in `styles/globals.css`; the page background is a dot grid
+- Sections use `SectionHeader` (eyebrow + title) and `Reveal` (fade-up on scroll, Framer Motion) from `app/components/`
 
 ### TypeScript Configuration
 - Path alias: `@/*` maps to root directory (e.g., `@/lib/content`, `@/app/components/Hero`)

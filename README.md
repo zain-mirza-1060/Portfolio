@@ -1,11 +1,19 @@
 # Zain Mirza | Full Stack AI Engineer Portfolio
 
+[![Live site](https://img.shields.io/badge/live-portfolio-5EEAD4?style=flat&logo=vercel&logoColor=white)](https://portfolio-puce-omega-88.vercel.app)
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?logo=framer&logoColor=white)
+
 A modern, responsive portfolio website built with Next.js and Tailwind CSS, showcasing experience, projects, and skills.
+
+**Live:** https://portfolio-puce-omega-88.vercel.app
 
 ## Features
 
 - Responsive design for all devices
-- Black and blue theme with smooth animations
+- Dark navy theme with teal accents, dot-grid background and scroll animations
 - Content-driven from editable markdown files
 - Experience, Industry Projects, Personal Projects sections
 - Tech stack and contact info

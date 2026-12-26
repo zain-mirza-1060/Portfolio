@@ -1,5 +1,5 @@
 ---
-progression: Grew from Associate Software Engineer to Senior AI & Full Stack Engineer. Started on real-time drone systems at Tech Bite Solution, took on mentoring and team leadership at LumenSoft Technologies while building RAG, LLM and multi-agent features, and now leads engineering across video translation and healthcare products at Wamo Labs.
+progression: Grew from Associate Software Engineer to Senior AI & Full Stack Engineer. Started on real-time drone systems at Netsol Technologies, took on mentoring and team leadership at LumenSoft Technologies while building RAG, LLM and multi-agent features, and now leads engineering across video translation and healthcare products at Wamo Labs.
 jobs:
   - role: Senior AI & Full Stack Engineer
     company: Wamo Labs
@@ -23,13 +23,13 @@ jobs:
       - Established coding standards, reviewed pull requests and helped the team make architecture and database design decisions.
     projects: [CuddlyNest]
   - role: Software Engineer
-    company: Tech Bite Solution
+    company: Netsol Technologies
     period: Mar 2020 – Apr 2021
     bullets:
       - Built real-time features for drone operators, from the backend that relayed commands to live mission data.
     projects: [SiFly]
   - role: Associate Software Engineer
-    company: Tech Bite Solution
+    company: Netsol Technologies
     period: Feb 2019 – Mar 2020
     bullets: []
 ---

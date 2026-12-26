@@ -181,7 +181,7 @@ A complete, implementation-ready design system covering:
 The following content is **factually accurate** and must be preserved during implementation:
 
 ### From content/experience.md
-- 3 jobs: Senior SE at Wamo Labs, SE at Devsinc, SE at Tech Bite Solutions
+- 3 jobs: Senior SE at Wamo Labs, SE at Devsinc, SE at Netsol Technologies
 - All job dates, locations, companies
 - All achievement bullets with metrics (30%, 20%, 40% improvements, etc.)
 

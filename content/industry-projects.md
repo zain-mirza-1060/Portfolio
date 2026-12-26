@@ -21,7 +21,7 @@ projects:
       - Implemented two-way data synchronization with external services and used WebSockets to deliver real-time updates.
       - Integrated Stripe subscriptions and built an admin dashboard for monitoring and managing customer credit usage.
   - name: SiFly
-    company: Tech Bite Solution
+    company: Netsol Technologies
     category: Drones & IoT
     tagline: Real-time drone fleet control with live video, location tracking and mission messaging.
     tech: Django, React, MQTT, RabbitMQ, Celery

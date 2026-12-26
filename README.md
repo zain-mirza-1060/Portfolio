@@ -51,3 +51,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## Deployment
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel deployment instructions.
+
+## License
+
+The code is under the [MIT License](LICENSE). The personal content in `content/` (biography, work history, CV) is not covered by it and may not be reused.
